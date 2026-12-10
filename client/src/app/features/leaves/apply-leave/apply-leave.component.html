@@ -1,0 +1,231 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h2>Apply Leave</h2>
+
+        <p class="subtitle">
+            Submit a new leave request
+        </p>
+
+        <form [formGroup]="leaveForm" (ngSubmit)="onSubmit()">
+
+            <!-- Leave Type -->
+
+            <div class="form-group">
+
+                <label for="leaveType">Leave Type</label>
+
+                <select id="leaveType" formControlName="leaveTypeId" (change)="onLeaveTypeChange()">
+
+                    <option value="">
+                        Select Leave Type
+                    </option>
+
+                    @for (
+                    type of leaveTypeService.activeLeaveTypes();
+                    track type._id
+                    ) {
+
+                    <option [value]="type._id">
+                        {{ type.name }}
+                    </option>
+
+                    }
+
+                </select>
+
+                @if (leaveTypesLoading()) {
+                <p>Loading leave types...</p>
+                }
+
+                @if (leaveTypeError()) {
+
+                <small>{{ leaveTypeError() }}</small>
+
+                <button type="button" (click)="loadLeaveTypes()">
+                    Retry
+                </button>
+
+                }
+
+            </div>
+
+            <!-- Available Leave Balance -->
+
+            @if (balanceLoading()) {
+
+            <p>Loading leave balance...</p>
+
+            } @else if (balanceError()) {
+
+            <p class="error">
+                {{ balanceError() }}
+            </p>
+
+            <button type="button" (click)="loadBalances()">
+                Retry
+            </button>
+
+            } @else if (selectedLeaveTypeId()) {
+
+            <div class="balance-info" [class.exhausted]="availableDays() <= 0">
+
+                <strong>
+                    Available Leave: {{ availableDays() }} days
+                </strong>
+
+                @if (selectedBalance(); as balance) {
+
+                <div class="balance-details">
+
+                    <span>
+                        Allocated: {{ balance.allocatedDays }}
+                    </span>
+
+                    <span>
+                        Used: {{ balance.usedDays }}
+                    </span>
+
+                    <span>
+                        Pending: {{ balance.pendingDays }}
+                    </span>
+
+                </div>
+
+                }
+
+                @if (availableDays() <= 0) { <p>
+                    No available leave days remaining.
+                    </p>
+
+                    }
+
+            </div>
+
+            }
+
+            <!-- Start Date -->
+
+            <div class="form-group">
+
+                <label for="startDate">Start Date</label>
+
+                <input id="startDate" type="date" formControlName="startDate" [min]="minStartDate()"
+                    [max]="maxStartDate()" [readOnly]="balanceLoading() ||
+                                !!balanceError() ||
+                                availableDays() <= 0" (change)="onStartDateChange()" />
+
+            </div>
+
+            <!-- End Date -->
+
+            <div class="form-group">
+
+                <label for="endDate">End Date</label>
+
+                <input id="endDate" type="date" formControlName="endDate" [min]="selectedStartDate()"
+                    [max]="maxEndDate()" [readOnly]="balanceLoading() ||
+                                !!balanceError() ||
+                                !maxEndDate() ||
+                                availableDays() <= 0" />
+
+                @if (maxEndDate()) {
+
+                <small class="date-hint">
+                    Maximum end date: {{ maxEndDate() }}
+                </small>
+
+                }
+
+            </div>
+
+            <!-- Requested Leave Days -->
+
+            @if (requestedDays() > 0) {
+
+            <div class="days-info">
+
+                <div class="days-row">
+
+                    <span>Requested Days</span>
+
+                    <strong>{{ requestedDays() }}</strong>
+
+                </div>
+
+                @if (isDateRangeValid()) {
+
+                <div class="days-row">
+
+                    <span>Remaining After Request</span>
+
+                    <strong>{{ remainingDays() }}</strong>
+
+                </div>
+
+                } @else {
+
+                <p class="error">
+                    Invalid date range or insufficient leave balance.
+                </p>
+
+                }
+
+            </div>
+
+            }
+
+            <!-- Reason -->
+
+            <div class="form-group">
+
+                <label for="reason">Reason</label>
+
+                <textarea id="reason" formControlName="reason" placeholder="Enter leave reason" rows="4"></textarea>
+
+                @if (
+                leaveForm.controls.reason.touched &&
+                leaveForm.controls.reason.invalid
+                ) {
+
+                <small class="error">
+                    Leave reason is required
+                </small>
+
+                }
+
+            </div>
+
+            <!-- Error Message -->
+
+            @if (errorMessage()) {
+
+            <p class="error">
+                {{ errorMessage() }}
+            </p>
+
+            }
+
+            <!-- Submit Button -->
+
+            <button type="submit" [disabled]="loading() ||
+                            leaveTypesLoading() ||
+                            balanceLoading() ||
+                            !!balanceError() ||
+                            !!leaveTypeError() ||
+                            leaveForm.invalid ||
+                            availableDays() <= 0 ||
+                            !isDateRangeValid()">
+
+                {{ loading() ? 'Submitting...' : 'Apply Leave' }}
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

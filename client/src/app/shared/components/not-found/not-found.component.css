@@ -1,0 +1,40 @@
+.not-found-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6fa;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 100px;
+  color: #2563eb;
+  margin: 0;
+}
+
+h2 {
+  font-size: 26px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.back-btn {
+  padding: 12px 22px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.back-btn:hover {
+  background: #1d4ed8;
+}

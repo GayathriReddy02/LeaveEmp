@@ -1,0 +1,152 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+
+    <h1>My Leaves</h1>
+
+    @if (errorMessage()) {
+
+    <p class="error">{{ errorMessage() }}</p>
+
+    }
+
+    @if (successMessage()) {
+
+    <p class="success">{{ successMessage() }}</p>
+
+    }
+
+    @if (loading()) {
+
+    <p>Loading leaves...</p>
+
+    } @else {
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Requests</h3>
+            <h2>{{ leaveService.leaves().length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending</h3>
+            <h2>{{ leaveService.pendingLeaves().length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Approved</h3>
+            <h2>{{ leaveService.approvedLeaves().length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Rejected</h3>
+            <h2>{{ leaveService.rejectedLeaves().length }}</h2>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+
+                @for (leave of pagination.paginatedItems(); track leave._id)
+                {
+
+                <tr>
+
+                    <td>{{ getLeaveTypeName(leave) }}</td>
+
+                    <td>
+                        {{ leave.startDate | date:'dd/MM/yyyy':'UTC' }}
+                    </td>
+
+                    <td>
+                        {{ leave.endDate | date:'dd/MM/yyyy':'UTC' }}
+                    </td>
+
+                    <td>{{ leave.totalDays }}</td>
+
+                    <td>{{ leave.reason }}</td>
+
+                    <td>
+
+                        <app-status-badge [status]="leave.status">
+                        </app-status-badge>
+
+                    </td>
+
+                    <td>
+
+                        @if (leave.status === 'Pending') {
+
+                        <button [disabled]="cancellingId() !== null" (click)="openDialog(leave)">
+
+                            {{ cancellingId() === leave._id
+                            ? 'Cancelling...'
+                            : 'Cancel' }}
+
+                        </button>
+
+                        } @else {
+                        <span>—</span>
+                        }
+
+                    </td>
+
+                </tr>
+
+                } @empty {
+
+                <tr>
+
+                    <td colspan="7" class="empty">
+                        No leave requests found
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <app-pagination [totalItems]="pagination.totalItems()" [currentPage]="pagination.activePage()"
+        [pageSize]="pagination.pageSize()" (pageChange)="pagination.goToPage($event)"
+        (pageSizeChange)="pagination.changePageSize($event)"></app-pagination>
+
+    }
+
+</div>
+
+
+<!-- Confirmation Dialog -->
+
+@if (showDialog()) {
+
+<app-confirm-dialog title="Cancel Leave" message="Are you sure you want to cancel this leave request?"
+    confirmText="Cancel Leave" cancelText="Go Back" (confirmed)="confirmCancel()" (cancelled)="closeDialog()">
+
+</app-confirm-dialog>
+
+}

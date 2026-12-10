@@ -1,0 +1,50 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard">
+
+    <h1>Admin Dashboard</h1>
+
+    <p class="welcome">
+        Welcome, {{ authService.currentUser()?.name }}
+    </p>
+
+    @if (loading()) {
+
+    <p>Loading dashboard...</p>
+
+    } @else if (errorMessage()) {
+
+    <p class="error">{{ errorMessage() }}</p>
+
+    <button (click)="loadDashboard()">
+        Retry
+    </button>
+
+    } @else {
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <h2>{{ userService.totalUsers() }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Employees</h3>
+            <h2>{{ userService.totalEmployees() }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Managers</h3>
+            <h2>{{ userService.totalManagers() }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Active Users</h3>
+            <h2>{{ userService.totalActiveUsers() }}</h2>
+        </div>
+
+    </div>
+    }
+
+</div>

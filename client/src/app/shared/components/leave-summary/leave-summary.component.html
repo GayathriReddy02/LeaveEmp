@@ -1,0 +1,43 @@
+<div class="stats">
+
+    <div class="card">
+
+        <h3>Total Requests</h3>
+
+        <h2>{{ leaveService.leaves().length }}</h2>
+
+    </div>
+
+    <div class="card pending">
+
+        <h3>Pending</h3>
+
+        <h2>{{ leaveService.pendingLeaves().length }}</h2>
+
+    </div>
+
+    <div class="card approved">
+
+        <h3>Approved</h3>
+
+        <h2>{{ leaveService.approvedLeaves().length }}</h2>
+
+    </div>
+
+    <div class="card rejected">
+
+        <h3>Rejected</h3>
+
+        <h2>{{ leaveService.rejectedLeaves().length }}</h2>
+
+    </div>
+
+    <div class="card cancelled">
+
+        <h3>Cancelled</h3>
+
+        <h2>{{ leaveService.cancelledLeaves().length }}</h2>
+
+    </div>
+
+</div>

@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-container">
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <div>
+            <h1>Manager Dashboard</h1>
+
+            <p class="subtitle">
+                Welcome, {{ authService.currentUser()?.name }}
+            </p>
+        </div>
+
+
+
+    </div>
+
+    @if (errorMessage()) {
+
+    <p class="error">{{ errorMessage() }}</p>
+
+    }
+
+    <!-- Summary Cards -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card total">
+            <h3>Total Requests</h3>
+            <h2>{{ leaveService.teamLeaves().length }}</h2>
+        </div>
+
+        <div class="stat-card pending">
+            <h3>Pending</h3>
+            <h2>{{ leaveService.pendingTeamLeaves().length }}</h2>
+        </div>
+
+        <div class="stat-card approved">
+            <h3>Approved</h3>
+            <h2>{{ leaveService.approvedTeamLeaves().length }}</h2>
+        </div>
+
+        <div class="stat-card rejected">
+            <h3>Rejected</h3>
+            <h2>{{ leaveService.rejectedTeamLeaves().length }}</h2>
+        </div>
+
+    </div>
+
+
+
+
+
+</div>

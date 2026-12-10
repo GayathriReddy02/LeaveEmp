@@ -1,0 +1,221 @@
+<app-navbar></app-navbar>
+
+<div class="employee-container">
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>Employee Management</h2>
+
+            <p class="subtitle">
+                Manage employees and reporting managers
+            </p>
+
+        </div>
+
+        <a routerLink="/admin/add-employee" class="add-btn">
+            + Add Employee
+        </a>
+
+    </div>
+
+    <!-- Search and Filters -->
+
+    <div class="filters">
+
+        <input type="text" [formControl]="searchControl" placeholder="Search by name or email..."
+            class="search-input" />
+
+        <select [formControl]="roleControl" aria-label="Filter by role">
+
+            <option value="">All Roles</option>
+
+            <option value="Admin">Admin</option>
+
+            <option value="Employee">Employee</option>
+
+            <option value="Manager">Manager</option>
+
+        </select>
+
+        <select [formControl]="statusControl" aria-label="Filter by status">
+
+            <option value="">All Statuses</option>
+
+            <option value="active">Active</option>
+
+            <option value="inactive">Inactive</option>
+
+        </select>
+
+        <button type="button" class="reset-btn" (click)="resetFilters()">
+            Reset Filters
+        </button>
+
+    </div>
+
+    <!-- Loading State -->
+
+    @if (loading()) {
+
+    <p class="loading-message">
+        Loading employees...
+    </p>
+
+    } @else if (errorMessage()) {
+
+    <!-- Error State -->
+
+    <div class="error-container">
+
+        <p class="error-message">
+            {{ errorMessage() }}
+        </p>
+
+        <button type="button" (click)="loadUsers()">
+            Retry
+        </button>
+
+    </div>
+
+    } @else {
+
+    <!-- Employee Table -->
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Role</th>
+
+                    <th>Manager</th>
+
+                    <th>Joined Date</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @for (
+                user of pagination.paginatedItems();
+                track user._id
+                ) {
+
+                <tr>
+
+                    <!-- Name -->
+
+                    <td class="employee-name">
+                        {{ user.name }}
+                    </td>
+
+                    <!-- Email -->
+
+                    <td class="email">
+                        {{ user.email }}
+                    </td>
+
+                    <!-- Role -->
+
+                    <td>
+
+                        <span class="role-badge" [class.admin-role]="user.role === 'Admin'"
+                            [class.manager-role]="user.role === 'Manager'"
+                            [class.employee-role]="user.role === 'Employee'">
+                            {{ user.role }}
+                        </span>
+
+                    </td>
+
+                    <!-- Reporting Manager -->
+
+                    <td>
+                        {{ getManagerName(user.managerId) }}
+                    </td>
+
+                    <!-- Joined Date -->
+
+                    <td>
+                        {{ user.createdAt | date:'dd/MM/yyyy' }}
+                    </td>
+
+                    <!-- Status -->
+
+                    <td>
+
+                        <span class="status-badge" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+
+                            {{ user.isActive ? 'Active' : 'Inactive' }}
+
+                        </span>
+
+                    </td>
+
+                    <!-- Action -->
+
+                    <td>
+
+                        @if (user.role !== 'Admin') {
+
+                        <a [routerLink]="[
+                                            '/admin/employees/edit',
+                                            user._id
+                                        ]" class="edit-btn">
+                            Edit
+                        </a>
+
+                        } @else {
+
+                        <span class="muted">—</span>
+
+                        }
+
+                    </td>
+
+                </tr>
+
+                } @empty {
+
+                <tr>
+
+                    <td colspan="7" class="empty-state">
+                        No employees found
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Global Reusable Pagination -->
+
+    <app-pagination [totalItems]="pagination.totalItems()" [currentPage]="pagination.activePage()"
+        [pageSize]="pagination.pageSize()" [pageSizeOptions]="[5, 10, 20, 50]"
+        (pageChange)="pagination.goToPage($event)"
+        (pageSizeChange)="pagination.changePageSize($event)"></app-pagination>
+
+    }
+
+</div>

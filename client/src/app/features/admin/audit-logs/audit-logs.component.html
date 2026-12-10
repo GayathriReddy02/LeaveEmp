@@ -1,0 +1,99 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Audit Logs</h1>
+
+            <p class="subtitle">
+                Track application activities and user actions
+            </p>
+        </div>
+
+    </div>
+
+    @if (loading()) {
+
+    <p class="empty">Loading audit logs...</p>
+
+    } @else if (errorMessage()) {
+
+    <p class="error">{{ errorMessage() }}</p>
+
+    <button (click)="loadAuditLogs()">
+        Retry
+    </button>
+
+    } @else {
+
+    <div class="filter-bar">
+
+        <input type="text" [formControl]="searchControl" placeholder="Search user, role, action or module..." />
+
+        <span>
+            {{ filteredLogs().length }} records
+        </span>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Performed By</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Module</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (log of pagination.paginatedItems(); track log._id) {
+
+                <tr>
+
+                    <td class="user-name">
+                        {{ log.performedByName }}
+                    </td>
+
+                    <td>{{ log.role }}</td>
+
+                    <td>{{ log.action }}</td>
+
+                    <td>{{ log.module }}</td>
+
+                    <td>
+                        {{ log.createdAt | date:'dd/MM/yyyy, hh:mm a' }}
+                    </td>
+
+                </tr>
+
+                } @empty {
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        No audit logs found
+                    </td>
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <app-pagination [totalItems]="pagination.totalItems()" [currentPage]="pagination.activePage()"
+        [pageSize]="pagination.pageSize()" (pageChange)="pagination.goToPage($event)"
+        (pageSizeChange)="pagination.changePageSize($event)"></app-pagination>
+
+    }
+
+</div>

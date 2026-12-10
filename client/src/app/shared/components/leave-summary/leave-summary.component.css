@@ -1,0 +1,40 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #ddd;
+  border-left: 4px solid #2563eb;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.card h3 {
+  font-size: 15px;
+  color: #666;
+  margin: 0;
+}
+
+.card h2 {
+  font-size: 30px;
+  margin-bottom: 0;
+}
+
+.pending {
+  border-left-color: #d97706;
+}
+
+.approved {
+  border-left-color: #16a34a;
+}
+
+.rejected {
+  border-left-color: #dc2626;
+}
+
+.cancelled {
+  border-left-color: #64748b;
+}

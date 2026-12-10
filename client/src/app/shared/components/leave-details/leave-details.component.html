@@ -1,0 +1,109 @@
+<div class="overlay">
+
+    <div class="details-card" role="dialog" aria-labelledby="leave-details-title">
+
+        <div class="header">
+
+            <h2 id="leave-details-title">Leave Details</h2>
+
+            <button class="close-button" (click)="close()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="details-row">
+
+            <strong>Employee:</strong>
+
+            <span>{{ getEmployeeName() }}</span>
+
+        </div>
+
+
+        <div class="details-row">
+
+            <strong>Leave Type:</strong>
+
+            <span>{{ getLeaveTypeName() }}</span>
+
+        </div>
+
+
+        <div class="details-row">
+
+            <strong>Start Date:</strong>
+
+            <span>
+                {{ leave.startDate | date:'dd/MM/yyyy':'UTC' }}
+            </span>
+
+        </div>
+
+
+        <div class="details-row">
+
+            <strong>End Date:</strong>
+
+            <span>
+                {{ leave.endDate | date:'dd/MM/yyyy':'UTC' }}
+            </span>
+
+        </div>
+
+
+        <div class="details-row">
+
+            <strong>Total Days:</strong>
+
+            <span>{{ leave.totalDays }}</span>
+
+        </div>
+
+        <div class="details-row">
+
+            <strong>Status:</strong>
+
+            <span class="status-badge" [class.pending]="leave.status === 'Pending'"
+                [class.approved]="leave.status === 'Approved'" [class.rejected]="leave.status === 'Rejected'"
+                [class.cancelled]="leave.status === 'Cancelled'">
+
+                {{ leave.status }}
+
+            </span>
+
+        </div>
+
+
+        <div class="details-row">
+
+            <strong>Applied On:</strong>
+
+            <span>
+                {{ leave.createdAt | date:'dd/MM/yyyy' }}
+            </span>
+
+        </div>
+
+
+        <div class="reason">
+
+            <strong>Reason</strong>
+
+            <p>{{ leave.reason }}</p>
+
+        </div>
+
+
+        <button class="back-button" (click)="close()">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>

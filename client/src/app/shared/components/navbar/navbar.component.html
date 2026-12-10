@@ -1,0 +1,98 @@
+<nav class="navbar">
+
+    <div class="brand">
+        LeaveEmp
+    </div>
+
+    <div class="nav-links">
+
+        @if (authService.role() === 'Admin') {
+
+        <a routerLink="/admin/dashboard">
+            Dashboard
+        </a>
+
+        <a routerLink="/admin/employees">
+            Employees
+        </a>
+
+        <a routerLink="/admin/add-employee">
+            Add Employee
+        </a>
+
+        <a routerLink="/admin/leave-types">
+            Create Leave Type
+        </a>
+
+        <a routerLink="/admin/leave-approvals" routerLinkActive="active">
+            Leave Approvals
+        </a>
+
+        <a routerLink="/admin/audit-logs" routerLinkActive="active">
+            Audit Logs
+        </a>
+
+        }
+
+        @if (authService.role() === 'Manager') {
+
+        <a routerLink="/manager/dashboard" routerLinkActive="active">
+            Dashboard
+        </a>
+
+        <a routerLink="/manager/team-leaves" routerLinkActive="active">
+            Team Leaves
+        </a>
+
+        <a routerLink="/manager/apply-leave" routerLinkActive="active">
+            Apply Leave
+        </a>
+
+        <a routerLink="/manager/my-leaves" routerLinkActive="active">
+            My Leaves
+        </a>
+
+
+
+        <a routerLink="/manager/leave-balance" routerLinkActive="active">
+            Leave Balance
+        </a>
+
+        }
+
+        @if (authService.role() === 'Employee') {
+
+        <a routerLink="/employee/dashboard" routerLinkActive="active">
+            Dashboard
+        </a>
+
+        <a routerLink="/employee/apply-leave" routerLinkActive="active">
+            Apply Leave
+        </a>
+
+        <a routerLink="/employee/my-leaves" routerLinkActive="active">
+            My Leaves
+        </a>
+
+        <a routerLink="/employee/leave-balance" routerLinkActive="active">
+            Leave Balance
+        </a>
+
+        }
+
+    </div>
+
+    <div class="user-section">
+
+        <span>
+            {{ authService.currentUser()?.name }}
+            ({{ authService.role() }})
+        </span>
+
+        <button class="logout-btn" (click)="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</nav>

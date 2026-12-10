@@ -1,0 +1,140 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Leave Type Management</h1>
+            <p>Manage leave types and annual allowances</p>
+        </div>
+
+        <button class="primary-btn" [disabled]="loading()" (click)="openCreateForm()">
+            + Create Leave Type
+        </button>
+
+    </div>
+
+    @if (successMessage()) {
+    <p class="success">{{ successMessage() }}</p>
+    }
+
+    @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+    }
+
+    @if (showForm()) {
+
+    <div class="form-card">
+
+        <h2>
+            {{ editingId() ? 'Edit Leave Type' : 'Create Leave Type' }}
+        </h2>
+
+        <form [formGroup]="leaveTypeForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-group">
+                <label>Leave Type Name</label>
+                <input type="text" formControlName="name" />
+            </div>
+
+            <div class="form-group">
+                <label>Annual Allowance</label>
+                <input type="number" formControlName="annualAllowance" min="0" step="1" />
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea formControlName="description" rows="3"></textarea>
+            </div>
+
+            <div class="actions">
+
+                <button type="submit" class="primary-btn" [disabled]="loading()">
+                    {{ loading() ? 'Saving...' : 'Save' }}
+                </button>
+
+                <button type="button" class="secondary-btn" [disabled]="loading()" (click)="closeForm()">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    }
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Leave Type</th>
+                    <th>Annual Allowance</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (
+                leaveType of leaveTypeService.leaveTypes();
+                track leaveType._id
+                ) {
+
+                <tr>
+
+                    <td>{{ leaveType.name }}</td>
+
+                    <td>{{ leaveType.annualAllowance }} days</td>
+
+                    <td>{{ leaveType.description || '—' }}</td>
+
+                    <td>
+                        <span class="status" [class.active]="leaveType.isActive" [class.inactive]="!leaveType.isActive">
+                            {{ leaveType.isActive ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div class="actions">
+
+                            <button class="edit-btn" [disabled]="loading()" (click)="editLeaveType(leaveType)">
+                                Edit
+                            </button>
+
+                            <button class="toggle-btn" [disabled]="loading()" (click)="toggleStatus(leaveType)">
+                                {{ leaveType.isActive
+                                ? 'Deactivate'
+                                : 'Activate' }}
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                } @empty {
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        No leave types found
+                    </td>
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,29 @@
+<dialog open class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+
+    <h2 id="dialog-title">
+        {{ title() }}
+    </h2>
+
+    <p id="dialog-message">
+        {{ message() }}
+    </p>
+
+    <div class="actions">
+
+        <button type="button" class="cancel-button" (click)="onCancel()">
+
+            {{ cancelText() }}
+
+        </button>
+
+        <button type="button" class="confirm-button" (click)="onConfirm()">
+
+            {{ confirmText() }}
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<div class="overlay"></div>

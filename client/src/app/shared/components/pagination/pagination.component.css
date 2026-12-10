@@ -1,0 +1,144 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Main pagination container */
+
+.pagination-container {
+    width: 100%;
+    padding-top: 16px;
+    font-family: inherit;
+}
+
+/* Record information */
+
+.pagination-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.record-count {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Rows per page */
+
+.page-size {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.page-size select {
+    min-width: 65px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+.page-size select:focus {
+    border-color: #2563eb;
+}
+
+/* Pagination buttons */
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.pagination-buttons button {
+    min-width: 34px;
+    height: 34px;
+    padding: 7px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hover state */
+
+.pagination-buttons button:hover:not(:disabled):not(.selected) {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+/* Selected page */
+
+.pagination-buttons button.selected {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+/* Disabled buttons */
+
+.pagination-buttons button:disabled {
+    background: #f8fafc;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+/* Ellipsis */
+
+.ellipsis {
+    padding: 0 5px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Page information */
+
+.page-info {
+    text-align: center;
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+
+    .pagination-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pagination-buttons {
+        gap: 4px;
+    }
+
+    .pagination-buttons button {
+        min-width: 30px;
+        padding: 6px 9px;
+        font-size: 11px;
+    }
+}

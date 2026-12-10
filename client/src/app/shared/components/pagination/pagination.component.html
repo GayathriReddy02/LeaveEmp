@@ -1,0 +1,108 @@
+<div class="pagination-container">
+
+    <!-- Record information -->
+
+    <div class="pagination-info">
+
+        <span class="record-count">
+
+            Showing {{ startRecord }} -
+            {{ endRecord }} of
+            {{ totalItems }} records
+
+        </span>
+
+        <!-- Rows per page -->
+
+        <div class="page-size">
+
+            <label>Rows per page:</label>
+
+            <select aria-label="Rows per page" [value]="pageSize" (change)="changePageSize($event)">
+
+                @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size" [selected]="size === pageSize">
+                    {{ size }}
+                </option>
+
+                }
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- Pagination buttons -->
+
+    @if (totalItems > 0) {
+
+    <div class="pagination-buttons">
+
+        <!-- Previous button -->
+
+        <button type="button" [disabled]="currentPage <= 1" (click)="previousPage()">
+            Previous
+        </button>
+
+        <!-- First page -->
+
+        @if (pageNumbers[0] > 1) {
+
+        <button type="button" (click)="goToPage(1)">
+            1
+        </button>
+
+        @if (pageNumbers[0] > 2) {
+
+        <span class="ellipsis">...</span>
+
+        }
+
+        }
+
+        <!-- Page numbers -->
+
+        @for (page of pageNumbers; track page) {
+
+        <button type="button" [class.selected]="currentPage === page" [attr.aria-current]="currentPage === page
+                        ? 'page'
+                        : null" (click)="goToPage(page)">
+            {{ page }}
+        </button>
+
+        }
+
+        <!-- Last page -->
+
+        @if (pageNumbers[pageNumbers.length - 1] < totalPages) { @if (pageNumbers[pageNumbers.length - 1] < totalPages -
+            1) { <span class="ellipsis">...</span>
+
+            }
+
+            <button type="button" (click)="goToPage(totalPages)">
+                {{ totalPages }}
+            </button>
+
+            }
+
+            <!-- Next button -->
+
+            <button type="button" [disabled]="currentPage >= totalPages" (click)="nextPage()">
+                Next
+            </button>
+
+    </div>
+
+    <!-- Current page information -->
+
+    <p class="page-info">
+
+        Page {{ currentPage }} of {{ totalPages }}
+
+    </p>
+
+    }
+
+</div>

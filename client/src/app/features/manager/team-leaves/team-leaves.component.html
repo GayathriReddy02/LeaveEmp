@@ -1,0 +1,246 @@
+<app-navbar></app-navbar>
+
+<div class="team-leaves-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>
+                {{ authService.role() === 'Admin'
+                ? 'Leave Approvals'
+                : 'Team Leaves' }}
+            </h1>
+
+            <p class="subtitle">
+                {{ authService.role() === 'Admin'
+                ? 'Manage leave requests without a reporting manager'
+                : 'Manage your team members’ leave applications' }}
+            </p>
+        </div>
+
+        <button type="button" class="refresh-btn" [disabled]="loading() || updatingId() !== null"
+            (click)="loadTeamLeaves()">
+            Refresh
+        </button>
+    </div>
+
+    <!-- Success Message -->
+    @if (successMessage()) {
+    <p class="success">{{ successMessage() }}</p>
+    }
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+    }
+
+    @if (loading()) {
+
+    <div class="loading-state">
+        Loading team leaves...
+    </div>
+
+    } @else {
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+
+        <div class="summary-card total-card">
+            <h3>Total Requests</h3>
+            <h2>{{ leaveService.teamLeaves().length }}</h2>
+        </div>
+
+        <div class="summary-card pending-card">
+            <h3>Pending</h3>
+            <h2>{{ leaveService.pendingTeamLeaves().length }}</h2>
+        </div>
+
+        <div class="summary-card approved-card">
+            <h3>Approved</h3>
+            <h2>{{ leaveService.approvedTeamLeaves().length }}</h2>
+        </div>
+
+        <div class="summary-card rejected-card">
+            <h3>Rejected</h3>
+            <h2>{{ leaveService.rejectedTeamLeaves().length }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Leave Requests -->
+    <div class="table-card">
+
+        <div class="table-header">
+            <h3>Leave Requests</h3>
+
+            <span class="record-count">
+                {{ leaveService.teamLeaves().length }} requests
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Days</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (leave of pagination.paginatedItems(); track leave._id)
+
+
+                    {
+
+                    <tr>
+
+                        <!-- Employee Details -->
+                        <td>
+                            <div class="employee-details">
+
+                                <!-- <div class="avatar">
+                                    {{ getEmployeeName(leave).charAt(0) }}
+                                </div> -->
+
+                                <div>
+                                    <strong>
+                                        {{ getEmployeeName(leave) }}
+                                    </strong>
+
+                                    <small>
+                                        {{ getEmployeeEmail(leave) }}
+                                    </small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <!-- Leave Type -->
+                        <td>
+                            {{ getLeaveTypeName(leave) }}
+                        </td>
+
+                        <!-- Start Date -->
+                        <td class="date-cell">
+                            {{ leave.startDate | date:'dd/MM/yyyy':'UTC' }}
+                        </td>
+
+                        <!-- End Date -->
+                        <td class="date-cell">
+                            {{ leave.endDate | date:'dd/MM/yyyy':'UTC' }}
+                        </td>
+
+                        <!-- Total Days -->
+                        <td>
+                            <span class="days-badge">
+                                {{ leave.totalDays }}
+                            </span>
+                        </td>
+
+                        <!-- Reason -->
+                        <td class="reason">
+                            {{ leave.reason }}
+                        </td>
+
+                        <!-- Status -->
+                        <td>
+                            <app-status-badge [status]="leave.status">
+                            </app-status-badge>
+                        </td>
+
+                        <!-- Actions -->
+                        <td>
+
+                            <div class="actions">
+
+                                <button type="button" class="view-btn" (click)="viewDetails(leave)">
+                                    View
+                                </button>
+
+                                @if (leave.status === 'Pending') {
+
+                                @if (updatingId() === leave._id) {
+
+                                <span class="updating-text">
+                                    Updating...
+                                </span>
+
+                                } @else {
+
+                                <button type="button" class="approve-btn" [disabled]="updatingId() !== null"
+                                    (click)="openDialog(leave, 'Approved')">
+                                    Approve
+                                </button>
+
+                                <button type="button" class="reject-btn" [disabled]="updatingId() !== null"
+                                    (click)="openDialog(leave, 'Rejected')">
+                                    Reject
+                                </button>
+
+                                }
+
+                                }
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    } @empty {
+
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            No team leave requests found.
+                        </td>
+                    </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+    <app-pagination [totalItems]="pagination.totalItems()" [currentPage]="pagination.activePage()"
+        [pageSize]="pagination.pageSize()" (pageChange)="pagination.goToPage($event)"
+        (pageSizeChange)="pagination.changePageSize($event)"></app-pagination>
+
+    }
+
+</div>
+
+<!-- Confirmation Dialog -->
+
+@if (showDialog()) {
+
+<app-confirm-dialog [title]="selectedStatus() === 'Approved'
+      ? 'Confirm Approval'
+      : 'Confirm Rejection'" [message]="selectedStatus() === 'Approved'
+      ? 'Are you sure you want to approve this leave?'
+      : 'Are you sure you want to reject this leave?'" [confirmText]="selectedStatus() === 'Approved'
+      ? 'Approve'
+      : 'Reject'" (confirmed)="confirmAction()" (cancelled)="closeDialog()">
+</app-confirm-dialog>
+
+}
+
+<!-- Leave Details Dialog -->
+
+@if (viewingLeave(); as leave) {
+
+<app-leave-details [leave]="leave" (closed)="closeDetails()">
+</app-leave-details>
+
+}

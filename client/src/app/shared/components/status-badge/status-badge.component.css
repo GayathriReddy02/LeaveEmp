@@ -1,0 +1,42 @@
+:host {
+    display: inline-block;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Pending */
+
+.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Approved and Active */
+
+.approved,
+.active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Rejected and Inactive */
+
+.rejected,
+.inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Cancelled */
+
+.cancelled {
+    background: #f1f5f9;
+    color: #64748b;
+}

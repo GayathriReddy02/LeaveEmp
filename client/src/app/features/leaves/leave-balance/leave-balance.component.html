@@ -1,0 +1,118 @@
+<app-navbar></app-navbar>
+
+<div class="balance-container">
+
+    <div class="page-header">
+        <h1>Leave Balance</h1>
+
+        <p class="subtitle">
+            View your available leave days
+        </p>
+    </div>
+
+    @if (loading()) {
+
+    <p class="loading">Loading leave balances...</p>
+
+    } @else if (errorMessage()) {
+
+    <p class="error">{{ errorMessage() }}</p>
+
+    <button class="refresh-btn" (click)="loadBalances()">
+        Retry
+    </button>
+
+    } @else {
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h2>Leave Balance Summary</h2>
+
+            <button class="refresh-btn" (click)="loadBalances()">
+                Refresh
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Leave Type</th>
+                        <th>Year</th>
+                        <th>Allocated Days</th>
+                        <th>Used Days</th>
+                        <th>Available Days</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (
+                    balance of balanceService.balances();
+                    track balance._id
+                    ) {
+
+                    <tr>
+
+                        <td class="leave-name">
+                            {{ getLeaveTypeName(balance) }}
+                        </td>
+
+                        <td>{{ balance.year }}</td>
+
+                        <td>{{ balance.allocatedDays }}</td>
+
+                        <td>{{ balance.usedDays }}</td>
+
+                        <td class="available-days">
+                            {{ balance.allocatedDays - balance.usedDays }}
+                        </td>
+
+                    </tr>
+
+                    } @empty {
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No leave balances available
+                        </td>
+                    </tr>
+
+                    }
+
+                </tbody>
+
+                @if (balanceService.balances().length > 0) {
+
+                <tfoot>
+
+                    <tr>
+                        <td colspan="2">Total</td>
+
+                        <td>{{ balanceService.totalAllocated() }}</td>
+
+                        <td>{{ balanceService.totalUsed() }}</td>
+
+                        <td class="available-days">
+                            {{ balanceService.totalRemaining() }}
+                        </td>
+                    </tr>
+
+                </tfoot>
+
+                }
+
+            </table>
+
+        </div>
+
+    </div>
+
+    }
+
+</div>

@@ -1,0 +1,101 @@
+<div class="container">
+
+    <div class="register-card">
+
+        <h1>LeaveDesk</h1>
+
+        <p class="subtitle">
+            Activate your employee account
+        </p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label for="email">Email</label>
+
+                <input id="email" type="email" formControlName="email" placeholder="Enter your registered email"
+                    autocomplete="email" />
+
+                @if (registerForm.controls.email.touched &&
+                registerForm.controls.email.invalid) {
+
+                <small>Enter a valid email address</small>
+
+                }
+
+            </div>
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input id="password" type="password" formControlName="password" placeholder="Create password"
+                    autocomplete="new-password" />
+
+                @if (registerForm.controls.password.touched &&
+                registerForm.controls.password.invalid) {
+
+                <small>
+                    Password must contain at least 8 characters
+                </small>
+
+                }
+
+            </div>
+
+            <!-- Confirm Password -->
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input id="confirmPassword" type="password" formControlName="confirmPassword"
+                    placeholder="Confirm password" autocomplete="new-password" />
+
+                @if (registerForm.controls.confirmPassword.touched &&
+                registerForm.controls.confirmPassword.invalid) {
+
+                <small>Please confirm your password</small>
+
+                }
+
+            </div>
+
+            <!-- Backend Error Message -->
+
+            @if (errorMessage()) {
+
+            <p class="error">
+                {{ errorMessage() }}
+            </p>
+
+            }
+
+            <!-- Register Button -->
+
+            <button type="submit" [disabled]="loading()">
+
+                {{ loading() ? 'Registering...' : 'Register' }}
+
+            </button>
+
+        </form>
+
+        <p class="login-link">
+
+            Already have an account?
+
+            <a routerLink="/login">Login</a>
+
+        </p>
+
+    </div>
+
+</div>

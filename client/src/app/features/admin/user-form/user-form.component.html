@@ -1,0 +1,220 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+
+    <div class="form-card">
+
+
+
+        <h2>
+            {{ isEditMode() ? 'Edit User' : 'Add Employee' }}
+        </h2>
+
+        <p class="subtitle">
+
+            {{ isEditMode()
+            ? 'Update user information'
+            : 'Enter the employee details' }}
+
+        </p>
+
+
+
+        @if (loading()) {
+
+        <p class="loading">
+
+            {{ isEditMode()
+            ? 'Loading user details...'
+            : 'Loading managers...' }}
+
+        </p>
+
+        } @else if (userFound()) {
+
+        <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+
+
+            <div class="form-group">
+
+                <label for="name">Full Name</label>
+
+                <input id="name" type="text" formControlName="name" placeholder="Enter full name" />
+
+                @if (
+                employeeForm.controls.name.touched &&
+                employeeForm.controls.name.invalid
+                ) {
+
+                <small>Name is required</small>
+
+                }
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="email">Email</label>
+
+                <input id="email" type="email" formControlName="email" placeholder="Enter email" />
+
+                @if (
+                employeeForm.controls.email.touched &&
+                employeeForm.controls.email.invalid
+                ) {
+
+                <small>Enter a valid email</small>
+
+                }
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="role">Role</label>
+
+                <select id="role" formControlName="role">
+
+                    <option value="Employee">
+                        Employee
+                    </option>
+
+                    <option value="Manager">
+                        Manager
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="manager">
+                    Reporting Manager (Optional)
+                </label>
+
+                <select id="manager" formControlName="managerId">
+
+                    <option [ngValue]="null">
+                        Not Assigned
+                    </option>
+
+                    @for (
+                    manager of availableManagers();
+                    track manager._id
+                    ) {
+
+                    <option [ngValue]="manager._id">
+                        {{ manager.name }}
+                    </option>
+
+                    }
+
+                </select>
+
+            </div>
+
+
+
+            @if (isEditMode()) {
+
+            <div class="form-group">
+
+                <label>Account Status</label>
+
+                <label class="checkbox-group">
+
+                    <input type="checkbox" formControlName="isActive" />
+
+                    Active User
+
+                </label>
+
+            </div>
+
+            }
+
+
+
+            @if (!isEditMode()) {
+
+            <p class="note">
+
+                The user can register using this email
+                address and set their own password.
+
+            </p>
+
+            }
+
+
+            @if (errorMessage()) {
+
+            <p class="error">
+                {{ errorMessage() }}
+            </p>
+
+            }
+
+
+
+            <div class="actions">
+
+                <a class="cancel-button" routerLink="/admin/employees">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit" [disabled]="saving() || loading()">
+
+                    {{ saving()
+                    ? (isEditMode()
+                    ? 'Updating...'
+                    : 'Adding...')
+                    : (isEditMode()
+                    ? 'Update User'
+                    : 'Add Employee') }}
+
+                </button>
+
+            </div>
+
+        </form>
+
+        } @else {
+
+        <!-- Loading failure / User not found -->
+
+        <p class="error">
+            {{ errorMessage() }}
+        </p>
+
+        <div class="actions">
+
+            <a class="cancel-button" routerLink="/admin/employees">
+
+                Back to Employees
+
+            </a>
+
+            <button type="button" (click)="loadFormData()">
+
+                Retry
+
+            </button>
+
+        </div>
+
+        }
+
+    </div>
+
+</div>

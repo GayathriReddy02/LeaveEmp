@@ -1,0 +1,74 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+
+            <h1>Employee Dashboard</h1>
+
+            <p>
+                Welcome, {{ authService.currentUser()?.name }}
+            </p>
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+    <section #summarySection class="summary-section">
+
+        <h2>Leave Summary</h2>
+
+        @if (loading()) {
+
+        <p>Loading leave data...</p>
+
+        } @else if (errorMessage()) {
+
+        <p class="error">{{ errorMessage() }}</p>
+
+        <button (click)="loadDashboard()">
+
+            Retry
+
+        </button>
+
+        } @else {
+
+        @defer (on viewport) {
+
+        <app-leave-summary></app-leave-summary>
+
+        } @placeholder {
+
+        <div class="placeholder">
+
+            Scroll here to view leave summary
+
+        </div>
+
+        } @loading (after 100ms; minimum 300ms) {
+
+        <p>Loading summary component...</p>
+
+        } @error {
+
+        <p class="error">
+
+            Failed to load summary component.
+
+        </p>
+
+        }
+
+        }
+
+    </section>
+
+</div>
