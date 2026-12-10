@@ -11,6 +11,7 @@ router.post(
   "/",
   authMiddleware,
   roleMiddleware("Admin"),
+  auditMiddleware("Created User", "Users"),
   userController.createUser,
 );
 
@@ -19,21 +20,6 @@ router.get(
   authMiddleware,
   roleMiddleware("Admin"),
   userController.getUsers,
-);
-
-router.patch(
-  "/:id",
-  authMiddleware,
-  roleMiddleware("Admin"),
-  userController.updateUser,
-);
-
-router.post(
-  "/",
-  authMiddleware,
-  roleMiddleware("Admin"),
-  auditMiddleware("Created User", "Users"),
-  userController.createUser,
 );
 
 router.patch(

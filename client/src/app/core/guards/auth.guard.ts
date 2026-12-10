@@ -9,25 +9,19 @@ export const authGuard: CanActivateFn = () => {
 
   const router = inject(Router);
 
-  const token = authService.token();
-
-  if (!token) {
+  if (!authService.token()) {
     return router.createUrlTree(['/login']);
   }
 
   return authService.getCurrentUser().pipe(
     map((response) => {
-      if (authService.token() !== token) {
-        return router.createUrlTree(['/login']);
-      }
-
       authService.updateCurrentUser(response.user);
 
       return true;
     }),
 
     catchError((error) => {
-      if (error.status === 401 && authService.token() === token) {
+      if (error.status === 401) {
         authService.logout();
       }
 
