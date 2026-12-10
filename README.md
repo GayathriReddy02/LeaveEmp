@@ -122,16 +122,3 @@ npm test
 ```
 
 Manual workflow: seed Admin → add employee/manager → register eligible user → log in → create leave type → apply → approve/reject/cancel → verify balance, authorization and audit log. Test invalid dates, insufficient allowance, overlapping leave, expired JWT and unauthorized direct API calls.
-
-## Snapshot limitations and planned improvements
-
-- The supplied archive has local Employee Management pagination, not the later shared `PaginationComponent`/`createPagination()` integration discussed separately. Audit and leave lists do not have that shared implementation in this snapshot.
-- Employee filters compare `All`/`Active`/`Inactive` against HTML values `''`/`active`/`inactive`; align them.
-- User routes are duplicated; earlier unaudited mutation handlers shadow later audited handlers. Keep only the audited POST/PATCH routes. Leave type routes import audit middleware but do not apply it. Leave mutations do use it. Audit persistence is best effort.
-- Registration verifies email presence, not ownership. Add email OTP/invitation verification, rate limiting and secure session handling for production. No refresh tokens or server-side JWT revocation are implemented.
-- Balance/overlap checks are read-before-write and can race under concurrent applications. Use transactional/atomic reservation logic for production. Existing balances use current allowances rather than historical policy snapshots.
-- `config/db.js` catches connection errors without rethrowing; propagate failure to prevent startup after a failed connection.
-- Global wildcard redirects to login; role mismatch redirects to the user's dashboard; unknown role-section child paths redirect to Not Found. These are the actual snapshot behaviors.
-- Audit listing is limited to 100 records. Server-side filtering/pagination and automated integration tests are future improvements.
-
-This README describes the uploaded source snapshot and identifies later changes separately. Build and runtime tests have not been performed as part of this review.
